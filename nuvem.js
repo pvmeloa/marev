@@ -19,6 +19,7 @@ return{
  // tudo em memória, para o compartilhar funcionar no mesmo toque
  backup:()=>new Blob([JSON.stringify({app:'marev',v:1,em:new Date().toISOString(),dados:Object.fromEntries(D)})],{type:'application/json'}),
  async restaura(txt){let j;try{j=JSON.parse(txt)}catch{throw new Error('Esse arquivo não é um backup do Marev.')}const d=j?.dados;if(j?.app!=='marev'||!d||typeof d!=='object')throw new Error('Esse arquivo não é um backup do Marev.');const L=Object.entries(d).filter(([k,v])=>{const p=k.split('/');return p.length===2&&COL.includes(p[0])&&p[1]&&v&&typeof v==='object'&&!Array.isArray(v)});if(!L.length)throw new Error('O backup está vazio.');await grava(L,true);return L.length},
+ varios:L=>grava(L.map(([k,v])=>[k,v==null?null:copia(v)])),
  zero:()=>grava(['Descanso','Treino A','Livre','Treino B','Livre','Treino C','Treino D'].map((t,i)=>['days/'+i,{title:t,when:'',info:'',diet:''}])),
  salva:downloads.save}})();
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
