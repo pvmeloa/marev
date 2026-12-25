@@ -51,4 +51,58 @@ Pizza de muçarela|270|12|32|10
 Hambúrguer completo|250|13|22|12
 Batata frita|290|4|36|14
 Refrigerante|40|0|10|0
+Ovo frito|240|15.600|1.200|18.600
+Frango desfiado|163|31.500|0|3.200
+Sobrecoxa de frango assada|233|29|0|12
+Alcatra grelhada|241|32|0|12
+Contrafilé grelhado|278|32|0|15.500
+Costela bovina assada|373|29|0|28
+Fígado grelhado|225|30|4.200|9
+Lombo de porco assado|210|36|0|6.400
+Linguiça grelhada|280|19|0|22
+Salmão grelhado|243|26|0|14.500
+Sardinha em lata|285|16|0|24
+Camarão cozido|90|19|0|0.300
+Peito de peru|105|18|3|2
+Queijo minas|264|17.400|3.200|20
+Requeijão|257|9.600|2.400|23
+Ricota|140|12.600|3.800|8
+Queijo cottage|98|11|3.400|4.300
+Leite em pó|497|25|39|27
+Iogurte grego|100|6|9|4
+Pão de queijo|363|5|34|25
+Biscoito cream cracker|432|10|69|14.400
+Bolo simples|330|5|55|10
+Quinoa cozida|120|4.400|21|1.900
+Grão-de-bico cozido|164|8.900|27|2.600
+Lentilha cozida|93|6.300|16.300|0.500
+Ervilha|74|4.600|13.400|0.400
+Milho verde|98|3.200|17|2.400
+Abóbora cozida|48|1.400|10.800|0.700
+Cenoura|34|1.300|7.700|0.200
+Beterraba cozida|32|1.300|7.200|0.100
+Tomate|15|1.100|3.100|0.200
+Abacaxi|48|0.900|12.300|0.100
+Melancia|33|0.900|8.100|0
+Melão|29|0.700|7.500|0
+Uva|53|0.700|13.600|0.200
+Pera|53|0.600|14|0.100
+Kiwi|51|1.300|11.500|0.600
+Goiaba|54|1.100|13|0.400
+Tangerina|38|0.800|9.600|0.100
+Suco de laranja|41|0.700|9.500|0.100
+Amendoim torrado|606|22.500|18.700|54
+Castanha-do-pará|643|14.500|15|63.500
+Amêndoas|581|18.600|29.500|47
+Nozes|620|14|18.400|59
+Chia|486|17|42|31
+Óleo|884|0|0|100
+Maionese|302|0.600|7.900|30
+Açúcar|387|0|99.500|0
+Chocolate ao leite|540|7.200|60|30
+Doce de leite|306|5.500|60|6
+Barra de proteína|350|30|35|10
+Coxinha|283|9.600|34.500|11.800
+Pastel de carne|388|10|44|20
+Pipoca|448|9.900|70|16
 Cerveja|41|0.6|3.300|0`.split('\n').map(l=>{const[n,...v]=l.split('|');return[n,v.map(Number)]}));
