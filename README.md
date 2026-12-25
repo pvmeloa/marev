@@ -1,2 +1,3 @@
-# marev
-Treino, dieta e constância
+# Marev
+
+App de treino, dieta e constância. Abre em https://pvmeloa.github.io/marev/ e guarda os dados só no aparelho de quem usa.

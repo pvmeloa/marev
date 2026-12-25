@@ -1,0 +1,104 @@
+/* Desenhos animados dos exercícios. Ângulos em graus: 0 direita, 90 baixo.
+   Lado: p quadril, t ângulo do tronco, w mão (IK) ou a [braço, antebraço], f pé (IK) ou l [coxa, canela].
+   Frente: a e l espelhados. A = início, B = fim. */
+const FIG=(()=>{
+const R=Math.PI/180,at=(o,a,l)=>[o[0]+l*Math.cos(a*R),o[1]+l*Math.sin(a*R)],mix=(a,b,k)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*k):a+(b-a)*k;
+const ik=(o,g,l1,l2,s)=>{const dx=g[0]-o[0],dy=g[1]-o[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.1),b=Math.atan2(dy,dx),c=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));const j=[o[0]+l1*Math.cos(b+s*c),o[1]+l1*Math.sin(b+s*c)];return[j,[o[0]+d*Math.cos(b),o[1]+d*Math.sin(b)]]};
+const box=(x,y,w,h,r=3,rot='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="eq" ${rot&&`transform="rotate(${rot})"`}/>`;
+const FLOOR='<line x1="8" x2="192" y1="142" y2="142" class="fl"/>';
+const bench=box(44,99,86,8)+box(58,107,6,34)+box(112,107,6,34),inc=box(96,111,34,8)+box(46,96,64,8,3,'35 108 111')+box(104,118,6,23);
+const seat=(x,b=1)=>box(x-16,105,38,8)+box(x-2,113,6,28)+(b?box(x-20,48,7,56):'');
+const tower=x=>box(x,4,8,137);
+const lie={p:[112,92],t:180,f:[146,138],eb:-1,kb:-1},sit=x=>({p:[x,98],t:-92,f:[x+34,138],eb:1,kb:-1}),st={p:[100,75],t:-90,f:[100,138],eb:1,kb:-1};
+const S=(n,m,base,A,B,o={})=>({n,m,A:{...base,...A},B:{...base,...B},...o}),F=(n,m,A,B,o={})=>({n,m,front:1,A,B,...o});
+const L={
+fute:S('Futevôlei','quad',{...st,p:[84,75],t:-100,f:undefined,ff:[80,138],a:[150,170]},{l:[80,110]},{l:[-18,-8]},{eq:'<line x1="176" x2="176" y1="20" y2="142" class="fl"/>',ball:1,hide:1}),
+supino:S('Supino reto com barra','peito',lie,{w:[72,76]},{w:[69,47]},{eq:bench,hold:'plate'}),
+supinoh:S('Supino reto com halteres','peito',lie,{w:[74,78]},{w:[69,47]},{eq:bench,hold:'db'}),
+supinomaq:S('Supino na máquina','peito',sit(84),{w:[100,66]},{w:[127,58]},{eq:seat(84)+tower(30),hold:'grip'}),
+flexao:S('Flexão de braço','peito',{f:[165,130],w:[62,137],eb:-1,kb:-1},{p:[101,123],t:186},{p:[105,108],t:200},{}),
+inclinado:S('Supino inclinado com halteres','peito',{p:[108,104],t:-145,f:[146,138],eb:-1,kb:-1},{w:[84,68]},{w:[78,36]},{eq:inc,hold:'db'}),
+inclinadob:S('Supino inclinado com barra','peito',{p:[108,104],t:-145,f:[146,138],eb:-1,kb:-1},{w:[84,68]},{w:[78,36]},{eq:inc,hold:'plate'}),
+cross:F('Crucifixo declinado no crossover','peito',{a:[-12,-25]},{a:[66,112]},{eq:tower(6)+tower(186),cab:[186,8],hold:'grip'}),
+voador:F('Voador (peck deck)','peito',{a:[5,-5]},{a:[62,120]},{seat:1,hold:'grip'}),
+desmaq:S('Desenvolvimento na máquina','ombro',sit(92),{w:[106,50]},{w:[98,12]},{eq:seat(92)+tower(52),hold:'grip'}),
+desh:S('Desenvolvimento sentado com halteres','ombro',sit(92),{w:[106,50]},{w:[98,12]},{eq:seat(92),hold:'db'}),
+lateral:F('Elevação lateral','ombro',{a:[82,86]},{a:[2,-2]},{hold:'db'}),
+lateralp:F('Elevação lateral na polia','ombro',{a:[82,92]},{a:[2,-2]},{cab:[62,138],hold:'grip'}),
+frances:S('Tríceps francês com halter sentado','tri',sit(92),{a:[-82,-222]},{a:[-86,-88]},{eq:seat(92),hold:'db'}),
+testa:S('Tríceps testa','tri',lie,{a:[-95,-205]},{a:[-92,-90]},{eq:bench,hold:'plate'}),
+corda:S('Tríceps na corda','tri',{...st,t:-82},{a:[92,-25]},{a:[95,82]},{eq:tower(150),cab:[148,8],hold:'grip'}),
+tribarra:S('Tríceps na polia com barra','tri',{...st,t:-82},{a:[92,-25]},{a:[95,78]},{eq:tower(150),cab:[148,8],hold:'bar'}),
+puxada:S('Puxada pronada na frente','costas',{...sit(84),t:-98},{w:[98,12]},{w:[104,48]},{eq:seat(84,0)+box(100,78,28,8)+tower(170),cab:[112,2],hold:'bar'}),
+puxadat:S('Puxada com triângulo','costas',{...sit(84),t:-102},{w:[100,12]},{w:[96,58]},{eq:seat(84,0)+box(100,78,28,8)+tower(170),cab:[112,2],hold:'grip'}),
+barrafixa:S('Barra fixa','costas',{w:[100,12],eb:1,l:[84,130]},{p:[98,101],t:-90},{p:[94,72],t:-96},{eq:box(98,4,4,8)+box(40,2,120,5),hold:'grip'}),
+baixa:S('Remada baixa com triângulo','costas',{p:[70,104],f:[126,112],eb:1,kb:-1},{t:-76,w:[122,82]},{t:-98,w:[86,84]},{eq:box(40,111,64,8)+box(50,119,6,22)+box(134,92,7,38)+tower(176),cab:[176,96],hold:'grip'}),
+remmaq:S('Remada na máquina','costas',sit(78),{w:[122,62]},{w:[92,74]},{eq:seat(78,0)+box(92,48,7,34)+tower(150),hold:'grip'}),
+serrote:S('Remada serrote com joelho no banco','costas',{p:[70,78],t:-14,f:[66,138],eb:1,kb:-1,fw:[124,104],ff:[40,100]},{w:[113,112]},{w:[92,82]},{eq:box(30,105,112,8)+box(44,113,6,28)+box(124,113,6,28),hold:'db'}),
+curvada:S('Remada curvada com barra','costas',{p:[82,82],t:-28,f:[94,138],eb:1,kb:-1},{w:[120,105]},{w:[100,82]},{hold:'plate'}),
+pulldown:S('Pull down com corda','costas',{...st,p:[84,77],t:-66,f:[92,138]},{a:[-35,-30]},{a:[92,88]},{eq:tower(172),cab:[170,8],hold:'grip'}),
+pullover:S('Pullover com halter','costas',lie,{a:[-172,-178]},{a:[-88,-92]},{eq:bench,hold:'db'}),
+rosca:S('Rosca direta com halteres','bi',st,{a:[90,82]},{a:[82,-58]},{hold:'db'}),
+roscab:S('Rosca direta com barra','bi',st,{a:[90,82]},{a:[82,-58]},{hold:'plate'}),
+roscap:S('Rosca na polia','bi',st,{a:[90,78]},{a:[82,-58]},{eq:tower(160),cab:[158,134],hold:'bar'}),
+alternada:S('Rosca alternada','bi',{...st,fa:[92,88]},{a:[90,82]},{a:[80,-58]},{hold:'db',fh:1}),
+martelo:S('Rosca martelo com halteres','bi',st,{a:[90,82]},{a:[82,-52]},{hold:'dbv'}),
+scott:S('Rosca Scott','bi',{...sit(74),t:-78},{a:[42,38]},{a:[42,-85]},{eq:seat(74,0)+box(92,82,42,8,3,'42 92 82')+box(110,100,6,41),hold:'plate'}),
+smith:S('Agachamento no Smith','quad',{f:[104,138],eb:1,kb:-1},{p:[100,75],t:-86,w:[108,38]},{p:[78,106],t:-55,w:[106,76]},{eq:'<line x1="104" x2="104" y1="4" y2="141" class="fl"/>'+tower(150),sh:'plate'}),
+livre:S('Agachamento livre','quad',{f:[104,138],eb:1,kb:-1},{p:[100,75],t:-86,w:[108,38]},{p:[78,106],t:-55,w:[106,76]},{sh:'plate'}),
+goblet:S('Agachamento goblet','quad',{f:[104,138],eb:1,kb:-1},{p:[100,75],t:-88,w:[116,46]},{p:[80,108],t:-66,w:[116,80]},{hold:'dbv'}),
+legpress:S('Leg press 45°','quad',{p:[72,112],t:-145,w:[70,116],eb:1,kb:-1,toe:[8,-9]},{f:[92,86]},{f:[115,68]},{eq:box(34,117,60,8)+box(24,82,58,8,3,'35 72 117')+'<line x1="86" x2="170" y1="138" y2="54" class="fl"/>',ft:'plat'}),
+hack:S('Agachamento hack','quad',{f:[128,132],eb:1,kb:-1},{p:[98,79],t:-118,w:[84,48]},{p:[110,102],t:-118,w:[96,71]},{eq:box(114,134,34,7)+'<line x1="60" x2="122" y1="10" y2="130" class="fl"/>',sh:'pad'}),
+bulgaro:S('Agachamento búlgaro','quad',{f:[122,138],ff:[58,108],eb:1,kb:-1},{p:[98,82],t:-84,w:[102,84]},{p:[92,104],t:-72,w:[106,106]},{eq:box(34,112,34,8)+box(48,120,6,21),hold:'db'}),
+afundo:S('Afundo com halteres','quad',{f:[126,138],ff:[66,134],eb:1,kb:-1},{p:[98,84],t:-90,w:[98,86]},{p:[96,106],t:-88,w:[98,108]},{hold:'db'}),
+extensora:S('Cadeira extensora','quad',{p:[78,96],t:-100,w:[84,98],eb:1},{l:[0,95]},{l:[0,4]},{eq:seat(80),ft:'roll'}),
+stiff:S('Stiff com barra','post',{f:[98,138],eb:1,kb:-1},{p:[96,76],t:-88,w:[104,78]},{p:[84,79],t:-14,w:[122,114]},{hold:'plate'}),
+stiffh:S('Stiff com halteres','post',{f:[98,138],eb:1,kb:-1},{p:[96,76],t:-88,w:[104,78]},{p:[84,79],t:-14,w:[122,114]},{hold:'db'}),
+mesaflex:S('Mesa flexora','post',{p:[96,90],t:180,w:[44,112],eb:-1},{l:[2,2]},{l:[2,-112]},{eq:box(38,99,94,8)+box(58,107,6,34)+box(112,107,6,34),ft:'roll'}),
+cadflex:S('Cadeira flexora','post',{p:[78,96],t:-100,w:[84,98],eb:1},{l:[0,6]},{l:[0,105]},{eq:seat(80),ft:'roll'}),
+flexpe:S('Flexora em pé','post',{p:[100,75],t:-78,w:[132,60],eb:1,ff:[100,138]},{l:[90,92]},{l:[92,185]},{eq:tower(134),ft:'roll'}),
+pelvica:S('Elevação pélvica com barra','post',{f:[142,138],kb:-1,eb:1},{p:[100,122],t:-138,w:[100,112]},{p:[110,92],t:180,w:[108,84]},{eq:box(38,100,34,8)+box(50,108,6,33),hip:'plate'}),
+pant:S('Panturrilha em pé','pant',{t:-90,eb:1,kb:-1,at:[111,134]},{p:[100,76],f:[100,138],w:[112,44]},{p:[100,64],f:[102,125],w:[112,32]},{eq:box(104,136,34,5)+tower(150),sh:'pad'}),
+pantsent:S('Panturrilha sentado','pant',{p:[74,100],t:-88,eb:1,kb:-1,at:[116,134]},{f:[106,138],w:[106,84]},{f:[108,126],w:[108,76]},{eq:seat(76,0)+box(110,136,30,5),kn:'pad'}),
+pantdeg:S('Panturrilha no degrau com halter','pant',{t:-90,eb:1,kb:-1,at:[111,134]},{p:[100,76],f:[100,138],w:[100,78]},{p:[100,64],f:[102,125],w:[100,66]},{eq:box(104,136,34,5),hold:'db'}),
+inverso:F('Crucifixo inverso na máquina','ombro',{a:[66,115]},{a:[4,-4]},{seat:1,hold:'grip'}),
+inversoh:F('Crucifixo inverso com halteres','ombro',{a:[74,98]},{a:[8,-2]},{hold:'db'}),
+facepull:S('Face pull na polia','ombro',{...st,t:-94},{w:[138,40]},{w:[108,22]},{eq:tower(176),cab:[176,36],hold:'grip'}),
+adutora:F('Cadeira adutora','adu',{a:[80,100],l:[28,88]},{a:[80,100],l:[76,92]},{seat:1,own:1}),
+sumo:F('Agachamento sumô com halter','adu',{a:[80,110],y:80,fx:36},{a:[80,110],y:106,fx:36},{hold:'one'}),
+adupolia:F('Adução na polia','adu',{a:[60,130],l:[58,62]},{a:[60,130],l:[88,92]},{cab:[186,132],cf:1,eq:tower(186)})
+};
+const PART={peito:'chest',costas:'back',ombro:'delt',bi:'ua',tri:'ua',quad:'th',post:'th',pant:'sh',adu:'th'};
+const held={plate:'<circle r="13" class="pl"/><circle r="4" class="hub"/>',db:'<rect x="-10" y="-5" width="20" height="10" rx="3" class="pl"/><rect x="-4" y="-2.5" width="8" height="5" class="hub"/>',dbv:'<rect x="-5" y="-10" width="10" height="20" rx="3" class="pl"/>',grip:'<circle r="4.5" class="pl"/>',bar:'<rect x="-7" y="-3" width="14" height="6" rx="3" class="pl"/>',plat:'<rect x="6" y="-20" width="7" height="40" rx="2" class="pl" transform="rotate(-45)"/>',roll:'<circle r="6" class="pl"/>',pad:'<rect x="-9" y="-9" width="18" height="8" rx="3" class="pl"/>'};
+const N=8,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seq=f=>{const v=[...Array(N+1)].map((_,i)=>f((1-Math.cos(Math.PI*i/N))/2));return[...v,v[N],...v.slice(0,N).reverse(),v[0]]},P=a=>a.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+const anim=(attr,v,tag='animate',x='')=>calm?'':`<${tag} attributeName="${attr}" ${x} dur="3.2s" repeatCount="indefinite" values="${v.join(';')}"/>`;
+const line=(f,c)=>{const v=seq(k=>P(f(k)));return`<polyline class="${c}" points="${calm?v[N]:v[0]}">${anim('points',v)}</polyline>`};
+const move=(f,s)=>{const v=seq(k=>f(k).map(n=>n.toFixed(1)).join(','));return`<g transform="translate(${calm?v[N]:v[0]})">${anim('transform',v,'animateTransform','type="translate"')}${s}</g>`};
+function side(d){
+ const J=k=>{const g=n=>d.A[n]===undefined?undefined:mix(d.A[n],d.B[n],k),p=g('p'),t=g('t'),s=at(p,t,44),h=at(s,t,15),bend=(o,ang,goal,l1,l2,b)=>ang?(q=>[q,at(q,ang[1],l2)])(at(o,ang[0],l1)):ik(o,goal,l1,l2,b);
+  const[e,w]=bend(s,g('a'),g('w'),24,22,g('eb')),[n,f]=bend(p,g('l'),g('f'),32,32,g('kb')),far={};
+  [far.e,far.w]=g('fw')||g('fa')?bend(s,g('fa'),g('fw'),24,22,g('eb')):[e,w];[far.n,far.f]=g('ff')?ik(p,g('ff'),32,32,-1):[n,f];
+  const sh=Math.atan2(f[1]-n[1],f[0]-n[0])/R,toe=q=>g('at')||(g('toe')?[q[0]+g('toe')[0],q[1]+g('toe')[1]]:q[1]>124?[q[0]+11,q[1]]:at(q,sh-90,10));return{p,s,h,e,w,n,f,far,toe:toe(f),ft:toe(far.f)}};
+ const m=PART[d.m],c=(x,b)=>b+(x===m?' on':'');
+ return line(k=>{const j=J(k);return[j.p,j.far.n,j.far.f,j.ft]},'lg bk')+line(k=>{const j=J(k);return[j.s,j.far.e,j.far.w]},'ar bk')+(d.fh?move(k=>J(k).far.w,held[d.hold]):'')
+ +line(k=>{const j=J(k);return[j.p,j.s]},'to')+(m==='chest'||m==='back'?line(k=>{const j=J(k);return[mix(j.p,j.s,.45),mix(j.p,j.s,.96)]},'to on'):'')+move(k=>J(k).h,'<circle r="9.5" class="hd"/>')
+ +(d.hip?move(k=>{const j=J(k);return[j.p[0]-1,j.p[1]-13]},held[d.hip]):'')
+ +line(k=>{const j=J(k);return[j.p,j.n]},c('th','lg'))+line(k=>{const j=J(k);return[j.n,j.f]},c('sh','lg'))+line(k=>{const j=J(k);return[j.f,j.toe]},'ft')
+ +(d.sh?move(k=>J(k).s,held[d.sh]):'')+(d.kn?move(k=>J(k).n,held[d.kn]):'')+(d.ft?move(k=>J(k).f,held[d.ft]):'')
+ +(d.ball?move(k=>[150+k*14,74-k*64],'<circle r="10" class="bl"/><path d="M-9 -3Q0 4 9 -3M-3 9Q3 0 -2 -10" class="bs"/>'):'')+(d.cab?line(k=>[d.cab,J(k).w],'cb'):'')+line(k=>{const j=J(k);return[j.s,j.e,j.w]},'ol')+line(k=>{const j=J(k);return[j.s,j.e]},c('ua','ar'))+(m==='delt'?move(k=>J(k).s,'<circle r="7" class="dl"/>'):'')+line(k=>{const j=J(k);return[j.e,j.w]},'ar')+(d.hold?move(k=>J(k).w,held[d.hold]):'');
+}
+function front(d){
+ const m=PART[d.m],y=k=>d.seat?88:d.A.y?mix(d.A.y,d.B.y,k):75;
+ const J=(k,s)=>{const M=q=>[100+s*(q[0]-100),q[1]],p=[107,y(k)],h=[114,y(k)-42],a=mix(d.A.a,d.B.a,k),e=at(h,a[0],24),w=at(e,a[1],22);let n,f;
+  const fix=d.cf&&s<0;if(d.A.l&&!fix){const l=mix(d.A.l,d.B.l,k);n=at(p,l[0],d.seat?26:32);f=at(n,l[1],32)}else if(d.seat){n=at(p,40,24);f=at(n,92,34)}else[n,f]=ik(p,[d.A.fx?100+d.A.fx:108,138],32,32,-1);return[p,h,e,w,n,f].map(M)};
+ let o=d.seat?box(80,44,40,48,6)+box(76,94,48,9)+box(97,103,6,38):'';
+ for(const s of[-1,1]){o+=line(k=>{const j=J(k,s);return[j[0],j[4]]},'lg'+(m==='th'?' on':''))+line(k=>{const j=J(k,s);return[j[4],j[5]]},'lg')+line(k=>{const j=J(k,s);return[j[5],[j[5][0]+s*6,j[5][1]]]},'ft')}
+ o+=line(k=>[[93,y(k)],[107,y(k)],[112,y(k)-42],[88,y(k)-42],[93,y(k)]],'bx')+(m==='chest'?line(k=>[[91,y(k)-32],[109,y(k)-32]],'to on'):'')+move(k=>[100,y(k)-60],'<circle r="9.5" class="hd"/>');
+ for(const s of[-1,1]){if(d.cab&&!(d.cf&&s<0))o+=line(k=>[[100+s*(d.cab[0]-100),d.cab[1]],J(k,s)[d.cf?5:3]],'cb');
+  o+=line(k=>J(k,s).slice(1,4),'ol')+line(k=>J(k,s).slice(1,4),'ar')+(m==='delt'?move(k=>J(k,s)[1],'<circle r="7" class="dl"/>'):'')+(d.hold&&d.hold!=='one'?move(k=>J(k,s)[3],held[d.hold]):'')}
+ return o+(d.hold==='one'?move(k=>[100,J(k,1)[3][1]+8],held.dbv):'');
+}
+const cache={};
+return{L,svg:s=>{const d=L[s];if(!d)return'';return cache[s]??=`<svg class="fig" viewBox="0 -12 200 158" role="img" aria-label="Movimento: ${d.n}">${FLOOR}${d.eq||''}${d.front?front(d):side(d)}</svg>`}};
+})();

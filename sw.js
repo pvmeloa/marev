@@ -1,0 +1,5 @@
+/* Guarda o app no aparelho para abrir sem internet. */
+const V='marev-f986ec98d8',A=["./", "archivo-latin-standard-italic.woff2", "capas.js", "carga.js", "figs.js", "foods.js", "geist-latin-400-normal.woff2", "geist-latin-500-normal.woff2", "geist-latin-600-normal.woff2", "geist-latin-700-normal.woff2", "geist-latin-800-normal.woff2", "gfx.js", "icone-180.png", "icone-192.png", "icone-512.png", "index.html", "manifest.webmanifest", "mov.js", "nuvem.js", "plate.js", "quilo.js", "som.js"];
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('marev-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request).catch(()=>e.request.mode==='navigate'?caches.match('./'):Response.error())))});
