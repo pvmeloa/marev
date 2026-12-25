@@ -1,7 +1,7 @@
 /* Ligações opcionais do app: papel de parede (GitHub) e música (Spotify).
    As chaves ficam só neste aparelho e não entram no backup. */
 const LIGA=(()=>{
-const REPO='pvmeloa/marev-wallpaper',CID_FIXO='',VOLTA=location.origin+location.pathname.replace(/index\.html$/,'');
+const REPO='pvmeloa/marev-wallpaper',CID_FIXO='7da080a54749482ca25869bc92d86d3d',VOLTA=location.origin+location.pathname.replace(/index\.html$/,'');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls={g:k=>{try{return localStorage.getItem(k)||''}catch{return''}},s:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
 let ct={render(){},toast(){}},dl,passo='';
