@@ -28,7 +28,7 @@ return{
  async restaura(txt,exato){let j;try{j=JSON.parse(txt.replace(/^\ufeff/,''))}catch{throw new Error('Esse arquivo não é um backup do Marev.')}const d=j?.dados;if(j?.app!=='marev'||!d||typeof d!=='object')throw new Error('Esse arquivo não é um backup do Marev.');const L=Object.entries(d).filter(([k,v])=>{const p=k.split('/');return p.length===2&&COL.includes(p[0])&&p[1]&&v&&typeof v==='object'&&!Array.isArray(v)});if(!L.length)throw new Error('O backup está vazio.');if(!exato){await pronto;junta(L)}await grava(L,true);return L.length},
  async ehBackup(f){try{const j=JSON.parse((await f.text()).replace(/^\ufeff/,''));return!!j&&typeof j==='object'}catch{return/\.json$/i.test(f.name)}},
  varios:L=>grava(L.map(([k,v])=>[k,v==null?null:copia(v)])),
- zero:()=>grava(['Descanso','Treino A','Livre','Treino B','Livre','Treino C','Treino D'].map((t,i)=>['days/'+i,{title:t,when:'',info:'',diet:''}])),
+ zero:()=>grava(['Descanso','Treino A','Livre','Treino B','Livre','Treino C','Treino D'].map((t,i)=>['days/'+i,{title:t,when:'',info:'',diet:''}]).concat([['settings/perfil',{inicio:(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date())}]])),
  salva:downloads.save}})();
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){const N=navigator.serviceWorker,tinha=!!N.controller;let foi=false;
  // versão nova: recarrega logo na abertura; no meio do uso, espera a próxima
