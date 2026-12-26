@@ -13,11 +13,11 @@ const Q=c=>{const q={where:()=>q,orderBy:()=>q,limit:()=>q,onSnapshot:(f,e)=>{pr
 const db={collection:Q,doc:p=>({set:async v=>grava([[p,copia(v)]]),delete:async()=>grava([[p,null]])})};
 // salvar arquivo: no iPhone abre a folha de compartilhar
 const downloads={async save({filename,data}){const f=new File([data],filename,{type:data.type||'application/octet-stream'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')throw e}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
-const COL=['days','ex','logs','diets','meals','checks','body','swaps','notes','settings','games','extras','ready','capas'];
+const COL=['days','ex','logs','diets','meals','checks','body','swaps','notes','settings','games','extras','ready','capas','med'];
 window.claude={use:async n=>n==='db'?pronto.then(()=>db,()=>null):n==='downloads'?downloads:null};
 // ao importar, o plano vem do arquivo, mas nada do que já foi registrado no celular se perde
-const HIST=['logs','games','body','checks','extras','ready','swaps','notes','capas'],nm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function junta(L){const M=new Map(L),ex=L.filter(([k])=>k.startsWith('ex/')).map(([k,v])=>({id:k.slice(3),...v}));for(const[k,v]of D){const c=k.split('/')[0];if(!HIST.includes(c))continue;if(c==='logs'&&!ex.some(e=>e.id===v.ex)){const w=new Date(v.date+'T12:00').getDay(),A=ex.filter(e=>nm(e.name)===nm(v.name)),e=A.find(e=>e.day===w)||A[0];if(e){M.set('logs/'+v.date+'_'+e.id,{...v,ex:e.id});continue}}M.set(k,v)}if(!M.has('settings/backup')&&D.has('settings/backup'))M.set('settings/backup',D.get('settings/backup'));L.splice(0,L.length,...M)}
+const HIST=['logs','games','body','checks','extras','ready','swaps','notes','capas','med'],nm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function junta(L){const M=new Map(L),ex=L.filter(([k])=>k.startsWith('ex/')).map(([k,v])=>({id:k.slice(3),...v}));for(const[k,v]of D){const c=k.split('/')[0];if(!HIST.includes(c))continue;if(c==='logs'&&!ex.some(e=>e.id===v.ex)){const w=new Date(v.date+'T12:00').getDay(),A=ex.filter(e=>nm(e.name)===nm(v.name)),e=A.find(e=>e.day===w)||A[0];if(e){M.set('logs/'+v.date+'_'+e.id,{...v,ex:e.id});continue}}M.set(k,v)}for(const[k,v]of D)if(k.startsWith('settings/')&&!M.has(k))M.set(k,v);L.splice(0,L.length,...M)}
 // cópia guardada antes de cada importação, para poder voltar
 const cop=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('marev-copia',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('c',m),q=f(t.objectStore('c'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
 return{
