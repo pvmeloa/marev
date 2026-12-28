@@ -12,6 +12,7 @@ const tower=x=>box(x,4,8,137);
 const lie={p:[112,92],t:180,f:[146,138],eb:-1,kb:-1},sit=x=>({p:[x,98],t:-92,f:[x+34,138],eb:1,kb:-1}),st={p:[100,75],t:-90,f:[100,138],eb:1,kb:-1};
 const S=(n,m,base,A,B,o={})=>({n,m,A:{...base,...A},B:{...base,...B},...o}),F=(n,m,A,B,o={})=>({n,m,front:1,A,B,...o});
 const L={
+corrida:S('Corrida','quad',{...st,p:[98,72],t:-78,f:undefined},{l:[45,85],ff:[70,128],a:[130,40]},{l:[95,165],ff:[132,112],a:[60,-30]},{hide:1}),
 fute:S('Futevôlei','quad',{...st,p:[84,75],t:-100,f:undefined,ff:[80,138],a:[150,170]},{l:[80,110]},{l:[-18,-8]},{eq:'<line x1="176" x2="176" y1="20" y2="142" class="fl"/>',ball:1,hide:1}),
 supino:S('Supino reto com barra','peito',lie,{w:[72,76]},{w:[69,47]},{eq:bench,hold:'plate'}),
 supinoh:S('Supino reto com halteres','peito',lie,{w:[74,78]},{w:[69,47]},{eq:bench,hold:'db'}),

@@ -21,7 +21,7 @@ async function wall(d,t){await Promise.all([document.fonts.load('italic 800 expa
  let end;
  if(d.year){const gx=16,mw=(V-gx*2)/3,s=(mw-6*2)/7;d.months.forEach((m,i)=>{const x=X+i%3*(mw+gx),y=312+Math.floor(i/3)*91;tx(MS[i],x,y-7,G(10.5,700),INK);for(let j=0;j<m.n;j++){const q=m.first+j;cell(x+q%7*(s+2),y+Math.floor(q/7)*(s+2),s,s,m.marks[j],m.plan[j]&&(m.future||j>=m.today-1)?m.plan[j]:0,m.now&&j===m.today-1)}});end=312+91*4-16}
  else{const g=6,s=(V-g*6)/7,hh=40,y=314;DOW.forEach((q,i)=>tx(q,X+i*(s+g)+s/2,y-10,G(11),MUT,'center'));for(let i=0;i<d.n;i++){const q=d.first+i;cell(X+q%7*(s+g),y+Math.floor(q/7)*(hh+g),s,hh,d.marks[i],d.future||i>=d.today-1?d.plan[i]:0,d.now&&i===d.today-1,i+1,14.5)}end=y+Math.ceil((d.first+d.n)/7)*(hh+g)-g}
- const ly=end+27;c.fillStyle=OR;c.beginPath();c.roundRect(X,ly-9,11,11,3.3);c.fill();tx('Academia',X+16,ly,G(11.5),MUT);c.fillStyle=LI;c.beginPath();c.arc(X+91,ly-3.500,5.500,0,TAU);c.fill();tx('Futevôlei',X+101,ly,G(11.5),MUT);tx(d.l3,w-X,ly,G(11.5),MUT,'right');
+ const ly=end+27;c.fillStyle=OR;c.beginPath();c.roundRect(X,ly-9,11,11,3.3);c.fill();tx('Academia',X+16,ly,G(11.5),MUT);c.fillStyle=LI;c.beginPath();c.arc(X+91,ly-3.500,5.500,0,TAU);c.fill();tx('Esporte',X+101,ly,G(11.5),MUT);tx(d.l3,w-X,ly,G(11.5),MUT,'right');
  return new Promise(z=>cv.toBlob(z,'image/png'))}
 // 365 pontos: um por dia, aceso só quando houve treino ou jogo
 async function pontos(d,t){await Promise.all([600,700].map(w=>document.fonts.load(w+' 20px Geist'))).catch(()=>{});

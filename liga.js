@@ -9,7 +9,7 @@ let ct={render(){},toast(){}},dl,passo='';
 let dados={logs:null,games:null},tm=0,rodando=null,gerr=ls.g('gh_erro');
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
 const api=async(m,b)=>{let r;try{r=await fetch(`https://api.github.com/repos/${REPO}/contents/dias.json`,{method:m,cache:'no-store',headers:{Authorization:'Bearer '+ls.g('gh_ch'),Accept:'application/vnd.github+json'},body:b&&JSON.stringify(b)})}catch{throw{rede:1}}return r};
-const corpo=()=>{const d=/^\d{4}-\d\d-\d\d$/,u=a=>[...new Set(a)].filter(x=>d.test(x)).sort();return JSON.stringify({logs:u(Object.values(dados.logs).map(l=>l?.date)),games:u(Object.keys(dados.games))})};
+const corpo=()=>{const d=/^\d{4}-\d\d-\d\d$/,u=a=>[...new Set(a)].filter(x=>d.test(x)).sort();return JSON.stringify({logs:u(Object.values(dados.logs).map(l=>l?.date)),games:u([...Object.keys(dados.games),...Object.keys(dados.cardio||{})])})};
 const vazio=t=>t==='{"logs":[],"games":[]}';
 async function manda(){if(!ls.g('gh_ch')||!dados.logs||!dados.games)return false;const t=corpo();if(t===ls.g('gh_ult')){return true}if(vazio(t)&&!ls.g('gh_ult'))return true;
  for(let i=0;i<3;i++){const a=await api('GET');if(a.status===401)throw{chave:1};if(a.status!==200&&a.status!==404)throw{status:a.status};const sha=a.status===200?(await a.json()).sha:undefined,r=await api('PUT',{message:'Dias atualizados pelo Marev',content:b64(t),...(sha?{sha}:{})});
@@ -18,7 +18,7 @@ const diz=e=>e?.rede?'Sem internet. Envio quando voltar.':e?.chave?'A chave venc
 // um envio por vez; se algo mudou no meio, manda de novo
 function envia(){return rodando??=(async()=>{try{const r=await manda();gerr='';return r}catch(e){gerr=diz(e);throw e}finally{ls.s('gh_erro',gerr);rodando=null;ct.render();}})()}
 const agenda=(ms=4000)=>{if(!ls.g('gh_ch'))return;clearTimeout(tm);tm=setTimeout(()=>envia().then(()=>dados.logs&&dados.games&&corpo()!==ls.g('gh_ult')&&!vazio(corpo())&&agenda(),()=>{}),ms)};
-window.claude.use('db').then(db=>{if(!db)return;for(const c of['logs','games'])db.collection(c).onSnapshot(s=>{dados[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));agenda()})});
+window.claude.use('db').then(db=>{if(!db)return;for(const c of['logs','cardio','games'])db.collection(c).onSnapshot(s=>{dados[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));agenda()})});
 addEventListener('online',()=>agenda(1500));document.addEventListener('visibilitychange',()=>document.hidden?ls.g('gh_ch')&&dados.logs&&dados.games&&corpo()!==ls.g('gh_ult')&&envia().catch(()=>{}):agenda(1500));
 /* ---- Spotify: login sem senha guardada (PKCE) ---- */
 const ESC='user-read-playback-state user-read-currently-playing user-modify-playback-state playlist-read-private playlist-read-collaborative user-top-read user-library-modify playlist-modify-public';
