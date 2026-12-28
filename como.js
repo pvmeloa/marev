@@ -128,7 +128,7 @@ abmaq|Ajuste o banco para o eixo ficar na altura da barriga.|Enrole o tronco par
 pernas|Pendurado na barra ou apoiado nos braços, corpo parado.|Suba os joelhos enrolando o quadril para cima. Desça devagar.|Não balance. Se for difícil, faça com o joelho dobrado.
 abbanco|Pés presos, mãos no peito.|Suba enrolando o tronco e desça devagar, sem deitar de uma vez.|Não puxe o pescoço com as mãos.
 roda|Ajoelhado, mãos na roda, barriga firme.|Role para a frente até onde a lombar não cai. Volte puxando com a barriga.|Não deixe a lombar afundar. Aumente a distância aos poucos.
-prancha|Antebraços no chão, cotovelo embaixo do ombro, corpo reto.|Aperte barriga e glúteo e segure. Aqui, conte segundos no lugar das repetições.|Não deixe o quadril cair nem prenda a respiração.`.split('\n').forEach(l=>{const[k,...v]=l.split('|');T[k]=v});
+prancha|Antebraços no chão, cotovelo embaixo do ombro, corpo reto.|Aperte barriga e glúteo e segure. Toque em Contar o tempo e pare quando perder a posição.|Não deixe o quadril cair nem prenda a respiração.`.split('\n').forEach(l=>{const[k,...v]=l.split('|');T[k]=v});
 const ab={},css=(k,t,x)=>`<li><b>${t}</b>${x}</li>`;
 // abre sozinho na primeira vez que a pessoa faz o exercício; depois fica fechado, e lembra se ela abrir
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.como;if(k)ab[k]=e.target.open},true);
