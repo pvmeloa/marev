@@ -31,6 +31,8 @@ Leite desnatado|35|3.400|5|0.2
 Iogurte natural|61|4|5|3.300
 Iogurte proteico|64|9|5|1
 Whey protein (pó)|390|78|8|5
+Tofu|64|6.600|2.100|4
+Soja texturizada seca|333|50|33|1.200
 Banana|90|1.200|23|0.2
 Morango|32|0.7|7.700|0.3
 Maçã|56|0.3|15|0.2

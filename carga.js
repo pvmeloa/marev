@@ -2,7 +2,7 @@
 const CARGA=(()=>{
 const PL=[[25,'#d8342b',92],[20,'#2f6bea',92],[15,'#f1c232',80],[10,'#2f9e57',68],[5,'#ececea',54],[2.5,'#d8342b',42],[1.25,'#9a9a97',34]];
 const n=x=>String(Math.round(x*100)/100).replace('.',','),ln=(a,b)=>{let c=0;while(c<a.length&&c<b.length&&a[c]===b[c])c++;return c};
-const tipo=s=>{const f=FIG.L[s];if(!f)return null;if(['legpress','hack','pantleg','panthack','legsumo'].includes(s))return'leg';if(s==='pantsent'||s==='cavalinho')return'disco';if(['flexao','barrafixa','barrafixas','paralelas','mbanco'].includes(s))return'corpo';if(s==='sumop')return'pilha';if(s==='sumos')return'barra';const h=f.hold||f.sh||f.hip;
+const tipo=s=>{const f=FIG.L[s];if(!f)return null;if(['legpress','hack','pantleg','panthack','legsumo','legpu','pendulo'].includes(s))return'leg';if(s==='pantsent'||s==='cavalinho'||s==='cavpeito'||s==='meadows')return'disco';if(['flexao','barrafixa','barrafixas','paralelas','mbanco','barrafixan','hiper','pelvicau','nordica','pernas','abbanco','roda','prancha'].includes(s))return'corpo';if(s==='sumop')return'pilha';if(s==='sumos')return'barra';const h=f.hold||f.sh||f.hip;
  if([f.hold,f.sh,f.hip].includes('plate'))return'barra';if(['db','dbv','one'].includes(f.hold))return'halter';return'pilha'};
 const UM=['frances','goblet','serrote','pullover','sumo','pantdeg','coice','concentrada','stiffu','pantu'],passo={barra:2.5,halter:2,leg:10,pilha:5,disco:5,corpo:2.5};
 const quebra=(side,max)=>{const L=[];for(const p of PL)while(side>=p[0]-1e-6&&L.length<max){L.push(p);side-=p[0]}return[L,side>.01?side:0]};

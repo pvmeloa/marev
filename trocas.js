@@ -31,5 +31,33 @@ mesaflex,cadflex,flexpe,flexu: mesaflex cadflex flexpe flexu stiffh pelvica pull
 pant,pantdeg,pantsmith,pantu,panthack,pantleg: pant pantsmith pantleg pantu pantdeg panthack pantsent
 pantsent: pantleg pant pantdeg pantu pantsmith panthack
 adutora,adupolia: adutora adupolia sumo sumos sumop legsumo sumob
-sumo,sumos,sumop,sumob,legsumo: sumo sumos sumop legsumo sumob adutora adupolia`);
-return k=>(T[k]||[]).map(x=>FIG.L[x].n)})();
+sumo,sumos,sumop,sumob,legsumo: sumo sumos sumop legsumo sumob adutora adupolia
+crucih: voador cross crossb supinoh
+inclinadosm: inclinado inclinadob inclinadom crossb supinoh
+cavpeito: cavalinho rembanco remmaq baixa curvadah
+meadows: serrote cavpeito rempolia rembanco curvadah
+pulloverm: pulldown pullover puxadat puxada
+puxadau: puxadat puxada puxadas barrafixan rempolia
+barrafixan: barrafixas barrafixa puxadat puxada
+encolh: alta facepull
+elevy: lateralp lateral lateralm facepull
+desbsm: desb desmaq desh arnold
+spider: concentrada scott scottm roscap roscai
+bayes: roscai roscap alternada rosca
+passada: afundo afundos bulgaro subida goblet
+legpu: legpress legh bulgaro extu hack
+pendulo: hack legpress smith legh
+hiper: pullthru stiffh bomdia pelvica
+abdutora: abdpolia coicep pelvicam
+abdpolia: abdutora coicep
+coicep: pullthru abdutora pelvicau pelvicam
+pelvicau: pelvica pelvicam coicep pullthru
+afundosp: afundos bulgaro passada afundo subida
+nordica: mesaflex cadflex flexpe flexu
+abpolia: abmaq abbanco pernas roda prancha
+abmaq: abpolia abbanco pernas prancha
+pernas: abpolia abbanco roda abmaq
+abbanco: abpolia abmaq pernas prancha
+roda: prancha abpolia pernas abbanco
+prancha: roda abmaq abbanco abpolia`);
+const E={puxada:"puxadau barrafixan",serrote:"meadows",baixa:"cavpeito",remmaq:"cavpeito",pulldown:"pulloverm",inclinado:"inclinadosm",inclinadob:"inclinadosm",voador:"crucih",desb:"desbsm",desmaq:"desbsm",lateralp:"elevy",roscap:"bayes",roscai:"bayes",concentrada:"spider",scott:"spider",afundo:"passada",bulgaro:"passada",legpress:"legpu",hack:"pendulo",pelvica:"pelvicau hiper",pullthru:"coicep hiper",afundos:"afundosp",mesaflex:"nordica",facepull:"encolh"};for(const k in E)T[k].push(...E[k].split(" "));return k=>(T[k]||[]).map(x=>FIG.L[x].n)})();
