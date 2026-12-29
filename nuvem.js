@@ -1,14 +1,14 @@
 /* Banco de dados no próprio aparelho (IndexedDB). O app usa como se fosse um servidor. */
 window.SOLO=true;
 const NUVEM=(()=>{
-const D=new Map(),subs=[];let idb=null;
+const D=new Map(),subs=[],ouv=[];let idb=null;
 const abre=()=>new Promise((ok,no)=>{const r=indexedDB.open('marev',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('bloqueado'))});
 const fim=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||new Error('falha'))});
 const copia=v=>JSON.parse(JSON.stringify(v));
 const pronto=(async()=>{idb=await abre();const t=idb.transaction('d'),s=t.objectStore('d'),k=s.getAllKeys(),v=s.getAll();await fim(t);k.result.forEach((x,i)=>D.set(x,v.result[i]));try{navigator.storage?.persist?.()}catch{}})();
 const foto=c=>({docs:[...D].filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),data:()=>copia(v)})),metadata:{fromCache:false}});
 const avisa=cs=>subs.forEach(([c,f])=>cs.has(c)&&f(foto(c)));
-async function grava(L,limpa){await pronto;const t=idb.transaction('d','readwrite'),s=t.objectStore('d'),f=fim(t);if(limpa)s.clear();for(const[k,v]of L)v==null?s.delete(k):s.put(v,k);await f;const cs=new Set(limpa?[...D.keys()].map(k=>k.split('/')[0]):[]);if(limpa)D.clear();for(const[k,v]of L){v==null?D.delete(k):D.set(k,v);cs.add(k.split('/')[0])}avisa(cs)}
+async function grava(L,limpa){await pronto;const t=idb.transaction('d','readwrite'),s=t.objectStore('d'),f=fim(t);if(limpa)s.clear();for(const[k,v]of L)v==null?s.delete(k):s.put(v,k);await f;const cs=new Set(limpa?[...D.keys()].map(k=>k.split('/')[0]):[]);if(limpa)D.clear();for(const[k,v]of L){v==null?D.delete(k):D.set(k,v);cs.add(k.split('/')[0])}avisa(cs);ouv.forEach(f=>f())}
 const Q=c=>{const q={where:()=>q,orderBy:()=>q,limit:()=>q,onSnapshot:(f,e)=>{pronto.then(()=>{subs.push([c,f]);f(foto(c))},e)}};return q};
 const db={collection:Q,doc:p=>({set:async v=>grava([[p,copia(v)]]),delete:async()=>grava([[p,null]])})};
 // salvar arquivo: no iPhone abre a folha de compartilhar
@@ -21,6 +21,7 @@ function junta(L){const M=new Map(L),ex=L.filter(([k])=>k.startsWith('ex/')).map
 // cópia guardada antes de cada importação, para poder voltar
 const cop=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('marev-copia',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('c',m),q=f(t.objectStore('c'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
 return{
+ ouve:f=>ouv.push(f),
  async guarda(){await pronto;if(!D.size)return;const em=new Date().toISOString();try{await cop('readwrite',s=>s.put({em,txt:JSON.stringify({app:'marev',v:1,em,dados:Object.fromEntries(D)})},'u'));localStorage.setItem('copia',em)}catch{}},
  copia:()=>cop('readonly',s=>s.get('u')),
  // tudo em memória, para o compartilhar funcionar no mesmo toque
