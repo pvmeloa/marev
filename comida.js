@@ -187,8 +187,128 @@ const soma=I=>{const o={};for(const k of MAC)o[k]=Math.round(I.reduce((a,x)=>a+x
 function refeicao(t){const itens=[],falta=[];for(const l of String(t).split(/\n|\s*;\s*/).map(x=>x.trim()).filter(Boolean)){if(/^\(?(ou\b|op[cç][aã]o [2-9])/i.test(l))break;const P=/\bou\b/i.test(l)?[l]:parte(l),L=P.length>1&&P.slice(1).every(x=>/^(\d|½|(um|uma|dois|duas|tr[eê]s|meia|meio)\b)/i.test(x))?P:[l];
  for(const x of L){const r=IMP._.estima([x]);if(r.itens.length){const i=r.itens[0];itens.push(poe(x,i.n,FOODS[i.n],i.g))}else if(r.falta.length){const u=um(x);u&&!u.pad?itens.push(u):falta.push(x)}}}
  return{...soma(itens),itens,falta}}
-function livre(t){const itens=[],falta=[];for(const x of parte(t)){const u=um(x);u?itens.push(u):/[a-z]{2}/i.test(nz(x))&&falta.push(x)}return{...soma(itens),itens,falta}}
+// ajusta o que veio do texto às medidas da tabela: colher de arroz integral, lata de sardinha, porção padrão em unidades inteiras
+function acerta(o,l){const s=lim(l),U=un(o.n);if(!U.length||peso(s)!=null)return{...o,pg:peso(s)!=null};const n=/\d+(?:\.\d+)?/.exec(s),q=n?+n[0]:null,no=u=>nz(u.s).split(' ')[0];
+ const c=U.find(u=>new RegExp('(^| )'+no(u)+'(e?s)?( |$)').test(s)&&(no(u)!=='colher'||!/de (cha|cafe|sobremesa)/.test(s)||/cha/.test(u.s)));if(c&&!(q>=20&&c.g>=15))return{...poe(o.l,o.n,o.v,(q??1)*c.g,q==null),u:c.s};
+ if(q==null){const u=U[0],k=UMA.has(o.n)?1:Math.max(1,Math.round(o.g/u.g));return poe(o.l,o.n,o.v,k*u.g,true)}
+ if(UMA.has(o.n)&&q<20)return poe(o.l,o.n,o.v,q*U[0].g);return o}
+const UMA=new Set(['Sardinha em lata','Leite desnatado','Suco de laranja','Melancia','Melão','Azeite','Óleo']);
+function livre(t){const itens=[],falta=[];for(const x of parte(t)){const a=um(x),u=a&&acerta(a,x);u?itens.push(u):/[a-z]{2}/i.test(nz(x))&&falta.push(x)}return{...soma(itens),itens,falta}}
+/* medidas de casa: em que unidade cada alimento é contado e quanto ela pesa */
+const MED=Object.fromEntries(`Arroz branco cozido|colher de sopa:25
+Arroz integral cozido|colher de sopa:25
+Feijão carioca cozido|concha:100|colher de sopa:25
+Feijão preto cozido|concha:100|colher de sopa:25
+Cuscuz de milho pronto|pedaço:135|colher de sopa:25
+Macaxeira cozida|pedaço:100
+Batata-doce cozida|unidade:150
+Batata inglesa cozida|unidade:150
+Inhame cozido|pedaço:100
+Macarrão cozido|porção:150|colher de sopa:25
+Tapioca (goma)|unidade:60|colher de sopa:15
+Pão francês|unidade:50
+Pão de forma|fatia:25
+Pão integral|fatia:25
+Aveia em flocos|colher de sopa:15
+Granola|colher de sopa:15
+Peito de frango grelhado|filé:120
+Patinho grelhado|bife:120
+Carne moída refogada|colher de sopa:25|porção:120
+Carne de sol|porção:120
+Tilápia grelhada|filé:120
+Atum em água|lata:100
+Ovo cozido|unidade:50
+Clara de ovo cozida|unidade:33
+Queijo coalho|fatia:20|espeto:50
+Queijo muçarela|fatia:20
+Presunto|fatia:15
+Leite integral|copo:200
+Leite desnatado|copo:200
+Iogurte natural|pote:170
+Iogurte proteico|pote:170
+Whey protein (pó)|dose:30
+Tofu|porção:120
+Soja texturizada seca|porção:30
+Banana|unidade:100
+Morango|unidade:12
+Maçã|unidade:150
+Mamão|unidade:300
+Manga|unidade:300
+Laranja|unidade:180
+Abacate|unidade:200|colher de sopa:30
+Pasta de amendoim|colher de sopa:15
+Castanha de caju|unidade:3
+Legumes cozidos|porção:80|colher de sopa:25
+Azeite|colher de sopa:13|fio:8
+Manteiga|colher de sopa:15|ponta de faca:5
+Mel|colher de sopa:15
+Açaí adoçado|tigela:300
+Salada de folhas|porção:50
+Brócolis cozido|porção:80
+Pizza de muçarela|fatia:110
+Hambúrguer completo|unidade:200
+Batata frita|porção:100
+Refrigerante|lata:350|copo:200
+Ovo frito|unidade:50
+Frango desfiado|colher de sopa:20|porção:120
+Sobrecoxa de frango assada|unidade:100
+Alcatra grelhada|bife:120
+Contrafilé grelhado|bife:120
+Costela bovina assada|porção:120
+Fígado grelhado|bife:120
+Lombo de porco assado|porção:120
+Linguiça grelhada|unidade:60
+Salmão grelhado|filé:120
+Sardinha em lata|lata:84
+Camarão cozido|unidade:10|porção:100
+Peito de peru|fatia:15
+Queijo minas|fatia:20
+Requeijão|colher de sopa:15
+Ricota|fatia:30
+Queijo cottage|colher de sopa:30
+Leite em pó|colher de sopa:15
+Iogurte grego|pote:100
+Pão de queijo|unidade:40
+Biscoito cream cracker|unidade:7
+Bolo simples|fatia:60
+Quinoa cozida|colher de sopa:25
+Grão-de-bico cozido|colher de sopa:25|concha:100
+Lentilha cozida|concha:100|colher de sopa:25
+Ervilha|colher de sopa:25
+Milho verde|colher de sopa:25|espiga:100
+Abóbora cozida|pedaço:100
+Cenoura|unidade:80
+Beterraba cozida|unidade:100
+Tomate|unidade:100
+Abacaxi|fatia:75
+Melancia|fatia:200
+Melão|fatia:150
+Uva|unidade:6
+Pera|unidade:130
+Kiwi|unidade:75
+Goiaba|unidade:170
+Tangerina|unidade:130
+Suco de laranja|copo:200
+Amendoim torrado|punhado:20
+Castanha-do-pará|unidade:4
+Amêndoas|unidade:1.2
+Nozes|unidade:4
+Chia|colher de sopa:10
+Óleo|colher de sopa:13|fio:8
+Maionese|colher de sopa:15
+Açúcar|colher de chá:5|colher de sopa:15
+Chocolate ao leite|barrinha:25
+Doce de leite|colher de sopa:20
+Barra de proteína|unidade:45
+Coxinha|unidade:110
+Pastel de carne|unidade:100
+Pipoca|xícara:10|porção:30
+Cerveja|lata:350|copo:300`.split('\n').map(l=>{const[n,...u]=l.split('|');return[n,u.map(x=>x.split(':'))]}));
+const plu=u=>u.replace(/^(\S+)/,w=>/ção$/.test(w)?w.replace(/ção$/,'ções'):/r$/.test(w)?w+'es':w+'s').replace(/ (pequen[oa])$/,' $1s');
+const un=n=>{let U=MED[n];if(!U){const f=T.find(x=>x.n===n);if(f){const q=parseFloat(f.u)||1,w=f.u.replace(/^[\d.]+ /,'').replace(/^colheres$/,'colher');U=[[w==='colher'?'colher de sopa':w,f.p/q]]}}return(U||[]).map(([s,g])=>({s,p:plu(s),g:+g}))};
+// 100 g de ovo vira "2 unidades". Só fala em unidade quando fecha em metade ou inteiro
+const cabe=(g,u)=>{const q=g/u.g;return q>=.49&&Math.abs(q*2-Math.round(q*2))<.04},qtd=(n,g)=>{const u=un(n).find(u=>cabe(g,u));if(!u)return'';const q=Math.round(g/u.g*2)/2;return`${String(q).replace('.',',')} ${q>1?u.p:u.s}`};
 const nomes=()=>[...Object.keys(FOODS),...T.map(f=>f.n)];
 // sugestões para o último alimento digitado
 function sugere(t){const u=nz(parte(t).pop()||'').replace(/^[\d.,\s]+(g|kg|ml|l)?\b\s*(de )?/,'').replace(/^(um|uma|dois|duas|colher(es)?|fatias?|copos?|pratos?)( de)? /,'');if(u.length<2||/[\s,;]$/.test(t)&&0)return[];return nomes().filter(n=>nz(n).split(/[\s(-]+/).some(w=>w.startsWith(u))||nz(n).startsWith(u)).sort((a,b)=>nz(b).startsWith(u)-nz(a).startsWith(u)||a.length-b.length).slice(0,6)}
-return{refeicao,livre,sugere,parte,poe,soma,nomes,T}})();
+return{un,cabe,qtd,refeicao,livre,sugere,parte,poe,soma,nomes,T}})();
